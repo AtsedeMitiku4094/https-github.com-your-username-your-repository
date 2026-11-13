@@ -1,0 +1,13 @@
+------------clone ---
+git clone -b main https://github.com/gnigusie/android-app.git
+  - Username: Your GitHub username.
+  - Password: Your Personal Access Token.
+cd android-app
+git config --global --add safe.directory /mnt/newvolume/test/android-app
+git branch
+git checkout -b student1-name
+git branch
+git status
+
+git add .
+git commit -m "student1-name commute"
