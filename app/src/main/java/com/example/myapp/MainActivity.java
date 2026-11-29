@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(this, RegisterActivity.class)));
     }
 
-        private void validateLogin() {
+    private void validateLogin() {
         String usernameText = username.getText().toString().trim();
         String passwordText = password.getText().toString().trim();
 
@@ -82,5 +82,13 @@ public class MainActivity extends Activity {
         intent.putExtra("username", usernameText);
         startActivity(intent);
         finish();
+    }
+
+    private void resetForm() {
+        username.setText("");
+        password.setText("");
+        username.setError(null);
+        password.setError(null);
+        username.requestFocus();
     }
 }
