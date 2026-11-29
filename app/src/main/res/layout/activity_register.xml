@@ -42,6 +42,16 @@
             android:paddingHorizontal="14dp" />
 
         <EditText
+            android:id="@+id/registerUsername"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/input_background"
+            android:hint="Username"
+            android:inputType="text"
+            android:paddingHorizontal="14dp" />
+
+        <EditText
             android:id="@+id/registerPassword"
             android:layout_width="match_parent"
             android:layout_height="54dp"

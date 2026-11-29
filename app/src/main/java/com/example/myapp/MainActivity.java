@@ -1,6 +1,7 @@
 package com.example.myapp;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -12,11 +13,14 @@ public class MainActivity extends Activity {
 
     private EditText username;
     private EditText password;
+    private DBHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        db = new DBHelper(this);
 
         username = findViewById(R.id.username);
         password = findViewById(R.id.password);
@@ -33,7 +37,7 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(this, RegisterActivity.class)));
     }
 
-    private void validateLogin() {
+        private void validateLogin() {
         String usernameText = username.getText().toString().trim();
         String passwordText = password.getText().toString().trim();
 
@@ -49,16 +53,34 @@ public class MainActivity extends Activity {
             return;
         }
 
-        Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(this, HomeActivity.class));
-        finish();
-    }
+        if (!db.userExists(usernameText)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Login failed")
+                    .setMessage("No account found. Please register first.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
 
-    private void resetForm() {
-        username.setText("");
-        password.setText("");
-        username.setError(null);
-        password.setError(null);
-        username.requestFocus();
+        if (!db.checkUser(usernameText, passwordText)) {
+            password.setError("Wrong password");
+            password.requestFocus();
+            return;
+        }
+
+        if (!db.isActive(usernameText)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Login failed")
+                    .setMessage("Your account is deactivated.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
+
+        Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, HomeActivity.class);
+        intent.putExtra("username", usernameText);
+        startActivity(intent);
+        finish();
     }
 }
