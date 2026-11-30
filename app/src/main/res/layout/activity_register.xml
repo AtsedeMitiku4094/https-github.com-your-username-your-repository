@@ -19,7 +19,39 @@
             android:textColor="#172033"
             android:textSize="30sp"
             android:textStyle="bold"
-            android:layout_marginBottom="36dp" />
+            android:layout_marginBottom="24dp" />
+
+        <ImageView
+            android:id="@+id/profileImage"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_avatar" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/cameraButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:text="Camera"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/galleryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gallery"
+                android:textAllCaps="false" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/fullName"
@@ -49,6 +81,26 @@
             android:background="@drawable/input_background"
             android:hint="Username"
             android:inputType="text"
+            android:paddingHorizontal="14dp" />
+
+        <EditText
+            android:id="@+id/portfolio"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/input_background"
+            android:hint="Portfolio link"
+            android:inputType="textUri"
+            android:paddingHorizontal="14dp" />
+
+        <EditText
+            android:id="@+id/github"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/input_background"
+            android:hint="GitHub link"
+            android:inputType="textUri"
             android:paddingHorizontal="14dp" />
 
         <EditText
@@ -88,6 +140,15 @@
             android:gravity="center"
             android:layout_marginTop="12dp"
             android:text="Back to Login"
+            android:textColor="#2457D6"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/openSharedPref"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center"
+            android:text="Open SharedPreferences form"
             android:textColor="#2457D6"
             android:textSize="14sp" />
 
